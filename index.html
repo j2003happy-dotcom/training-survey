@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연수 참석·식사 확인</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--paper:#f6f5f1;--ink:#1d2129;--mute:#5e6370;--line:#dedbd2;--red:#d63d22;--redbg:#fdece8}
+@media (prefers-color-scheme:dark){:root{--bg:#15171c;--paper:#1f2229;--ink:#eceae4;--mute:#a3a7b0;--line:#343844;--red:#ff7a5c;--redbg:#3a2320}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
+h1,h2{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5.5vw,40px);line-height:1.2}
+.muted{color:var(--mute)}
+.tag{display:inline-block;font-size:14px;color:var(--red);margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 8px}
+.day{background:var(--paper);border-radius:14px;padding:16px 18px}
+.day b{display:block;font-size:20px;font-family:"Gowun Dodum",sans-serif;font-weight:400}
+.k{font-size:14px;color:var(--mute)}
+.meal{margin-top:10px;font-size:15px}
+@media(max-width:520px){.days{grid-template-columns:minmax(0,1fr)}}
+form{margin-top:32px;display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend,label.q{font-weight:700;font-size:17px;padding:0;margin-bottom:10px}
+legend small,label.q small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.sub{font-size:14px;color:var(--mute);margin:-4px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 140px;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.opt:has(input:checked){border-color:var(--red);background:var(--redbg)}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{font:inherit;font-weight:700;font-size:17px;min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;padding:0 24px}
+button:disabled{opacity:.5}
+.msg{min-height:24px;font-size:15px}.ok{color:#1f7a3d}.err{color:var(--red)}
+.res{margin-top:44px;border-top:1.5px solid var(--line);padding-top:28px}
+.bars{display:grid;gap:14px;margin-top:16px}
+.t{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.track{height:12px;border-radius:6px;background:var(--paper);margin-top:6px;overflow:hidden}
+.fill{height:100%;background:var(--red);border-radius:6px;width:0;transition:width .5s}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">AI야, PPT 좀 부탁해! · 수강 확정 안내</span>
+  <h1>연수 수강이 확정되었습니다</h1>
+  <p class="muted">신청해 주신 선생님들의 수강이 확정되었습니다. 자리와 식사를 준비하려고 하니 최종 참석 여부와 저녁식사 참석을 알려 주세요. 같은 성함으로 다시 제출하시면 이전 응답이 고쳐집니다.</p>
+
+  <div class="days">
+    <div class="day"><span class="k">기초반 ① 시작하기</span><b>12월 14일(월)</b><span class="k">13:00–14:30</span>
+      <div class="meal">🥢 저녁 천진 중화요리 17:00부터</div></div>
+    <div class="day"><span class="k">심화반 ② 멋진 완성본</span><b>12월 17일(목)</b><span class="k">13:00–14:30</span>
+      <div class="meal">샌드위치·음료 제공</div></div>
+  </div>
+  <p class="k">장소 4층 채움교실 · 강사 김종석 선생님</p>
+
+  <form id="f" novalidate>
+    <div>
+      <label class="q" for="name">성함</label>
+      <input type="text" id="name" autocomplete="name" placeholder="예: 홍길동" maxlength="30">
+    </div>
+    <fieldset>
+      <legend>12/14(월) 기초반 최종 참석</legend>
+      <div class="row">
+        <label class="opt"><input type="radio" name="a14" value="yes"> 참석합니다</label>
+        <label class="opt"><input type="radio" name="a14" value="no"> 참석이 어렵습니다</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>12/17(목) 심화반 최종 참석</legend>
+      <p class="sub">샌드위치와 음료가 준비됩니다.</p>
+      <div class="row">
+        <label class="opt"><input type="radio" name="a17" value="yes"> 참석합니다</label>
+        <label class="opt"><input type="radio" name="a17" value="no"> 참석이 어렵습니다</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>12/14(월) 저녁식사 참석 <small>천진 중화요리 · 17:00부터</small></legend>
+      <p class="sub">연수 참석과 관계없이 모든 선생님이 답해 주세요.</p>
+      <div class="row">
+        <label class="opt"><input type="radio" name="d14" value="yes"> 함께합니다</label>
+        <label class="opt"><input type="radio" name="d14" value="no"> 어렵습니다</label>
+      </div>
+    </fieldset>
+    <div>
+      <label class="q" for="memo">전하실 말씀 <small>선택 · 알레르기, 늦게 오심 등</small></label>
+      <textarea id="memo" maxlength="300"></textarea>
+    </div>
+    <div>
+      <button type="submit" id="btn">제출하기</button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </form>
+
+  <section class="res">
+    <h2>응답 현황</h2>
+    <p class="k" id="cnt">불러오는 중…</p>
+    <div class="bars" id="bars"></div>
+  </section>
+</main>
+<script>
+// Supabase 연결 정보 (공개 키는 브라우저에 노출되어도 되는 키입니다)
+const SUPABASE_URL = "https://gpwxzdevcrajpirbmhap.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EoHkv34jbXpRtxAXTiL85Q_PmyIO89U";
+const rpc = async (fn, body) => {
+  const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {
+    method: "POST",
+    headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body || {})
+  });
+  const x = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((x && x.message) || "저장하지 못했어요. 다시 시도해 주세요.");
+  return x;
+};
+
+{
+const $=id=>document.getElementById(id);
+const val=n=>(document.querySelector('input[name='+n+']:checked')||{}).value||'';
+const msg=(t,c)=>{$('msg').textContent=t;$('msg').className='msg '+(c||'');};
+
+function show(s){
+  $('cnt').textContent=s.total+'분 응답';
+  const items=[['12/14(월) 기초반 참석',s.a14,20],['12/14(월) 저녁 · 천진 중화요리',s.d14,Math.max(s.total,1)],['12/17(목) 심화반 참석',s.a17,20]];
+  $('bars').innerHTML=items.map(([t,v,m])=>'<div><div class="t"><span>'+t+'</span><b>'+v+'명</b></div><div class="track"><div class="fill" style="width:'+Math.min(100,v/m*100)+'%"></div></div></div>').join('');
+}
+async function load(){
+  try{show(await rpc('response_summary'));}
+  catch(e){$('cnt').textContent='현황을 불러오지 못했어요.';}
+}
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const r={name:$('name').value.trim(),a14:val('a14'),a17:val('a17'),d14:val('d14'),memo:$('memo').value.trim()};
+  if(!r.name)return msg('성함을 적어 주세요.','err');
+  if(!r.a14)return msg('12/14 기초반 참석 여부를 골라 주세요.','err');
+  if(!r.a17)return msg('12/17 심화반 참석 여부를 골라 주세요.','err');
+  if(!r.d14)return msg('12/14 저녁식사 참석 여부를 골라 주세요.','err');
+  $('btn').disabled=true;msg('저장하는 중…');
+  try{
+    const x=await rpc('submit_response',{p_name:r.name,p_a14:r.a14,p_d14:r.d14,p_a17:r.a17,p_memo:r.memo});
+    msg(x.updated?'이전 응답을 고쳤습니다. 감사합니다!':'제출되었습니다. 감사합니다!','ok');
+    load();
+  }catch(err){msg((err&&err.message)||'저장하지 못했어요. 다시 시도해 주세요.','err');}
+  $('btn').disabled=false;
+});
+load();
+}
+</script>
+</body>
+</html>
